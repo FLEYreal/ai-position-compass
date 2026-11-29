@@ -53,7 +53,7 @@ export default {
     'research.questions.core.O2':
         'AGI should be available only through companies that can monitor how people use it.',
     'research.questions.core.O3':
-        'Releasing AI models so anyone can modify them and share their own versions is one of the best ways to keep a few companies from controlling AI.',
+        'Letting anyone change and share AI models is one of the best ways to keep a few companies from controlling AI.',
     'research.questions.core.O4':
         'Making an AGI model available for anyone to download is too risky, even if most people would use it responsibly.',
     'research.questions.core.O6':
