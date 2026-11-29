@@ -38,6 +38,7 @@ function presentCamp(match: CampMatch, copy: Messages) {
     // Ranking and presentation use the same retained v1 camp definitions.
     const { id, key } = v1CampCopy.find(({ id }) => id === match.id)!;
     const score = match.match.toFixed(1);
+    const seenSources = new Set<string>();
     return {
         id,
         token: tokenName(id),
@@ -52,7 +53,11 @@ function presentCamp(match: CampMatch, copy: Messages) {
             .slice(0, 2)
             .map(({ id, sources }) => ({
                 id,
-                sources,
+                sources: sources.filter((source) => {
+                    if (seenSources.has(source)) return false;
+                    seenSources.add(source);
+                    return true;
+                }),
                 name: publicNames[id],
             })),
     };

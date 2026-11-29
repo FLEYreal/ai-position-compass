@@ -88,12 +88,15 @@ export function CampVoices({
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {camp.voices.map(({ id, name, sources }) => (
                     <li key={id}>
-                        <a
-                            href={sources[0]}
-                            className="inline-flex items-center gap-1 border-b border-current pb-0.5 text-(--result-camp-ink) hover:text-foreground"
-                        >
-                            {name} <ArrowUpRight aria-hidden="true" size={12} />
-                        </a>
+                        {sources[0] ?
+                            <a
+                                href={sources[0]}
+                                className="inline-flex items-center gap-1 border-b border-current pb-0.5 text-(--result-camp-ink) hover:text-foreground"
+                            >
+                                {name}{' '}
+                                <ArrowUpRight aria-hidden="true" size={12} />
+                            </a>
+                        :   name}
                     </li>
                 ))}
             </ul>
